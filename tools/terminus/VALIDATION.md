@@ -7,7 +7,7 @@ The Terminus backend in Cyanide is gated by exact machine/build rows in
 | --- | --- | --- | --- |
 | iPhone 11 / 11 Pro / SE (2nd gen) | 27.2.1 | `24B156` | iPhone 11 Pro: Terminus KRW, kernel-header read, bulk session, and fast SpringBoard lookup validated. RemoteCall init is being ported to the Terminus H12 max/exact carriers; the latest build is awaiting a clean on-device run. `iPhone12,1` / `iPhone12,8` use the same A13 offsets and have allproc anchors, but have not been run in Cyanide. |
 | iPhone 17 Pro Max (`iPhone18,2`) | 27.0.1 | `24A446` | Candidate, not yet runtime-validated in Cyanide |
-| iPhone 16 Pro (`iPhone17,1`) | 27.0.1 | `24A446` | Terminus KRW proof passed on-device with the bounded KASLR hold. Cyanide's H17 Duo RemoteCall row is ported from the validated `iPhone17,5` layout; the Cyanide tweak layer is not yet hardware-validated on this phone. |
+| iPhone 16 Pro (`iPhone17,1`) | 27.0.1 | `24A446` | Runtime-validated: Terminus KRW proof passed with the bounded KASLR hold, and Cyanide's H17 Duo RemoteCall opened SpringBoard (pid 37) and applied a tweak on-device. Powercuff via thermalmonitord is not reliable yet. |
 
 ## Build
 
@@ -127,6 +127,16 @@ Its `allproc` slot (`0xfffffff00b790280`) was recovered from the exact
 kernelcache by the XPF `shutdownwait` xref walk. The PID hash descriptor is
 left zero so process lookup uses that allproc walk instead of an inferred
 hash slot. The remaining proc/task/thread offsets follow the
-runtime-validated `iPhone17,5 / 24A446` H17 record (PR13). The Cyanide
-RemoteCall/tweak route still needs an on-device proof on `iPhone17,1` before
-it should be marked validated; use the in-app test and log the result.
+runtime-validated `iPhone17,5 / 24A446` H17 record (PR13).
+
+On-device proof from the Cyanide live log (`Cyanide-live-20261227-115527.log`):
+at 03:53:38 the H17 Duo RemoteCall reported `GENERAL_READY pid=37`, and at
+03:53:50 the QuickLoader tweak was applied, ending with
+`[DONE] All requested changes finished` at 03:53:59. After a reboot the
+SpringBoard session opened again at 11:47:08 with pid 37. A later Powercuff
+run switched to thermalmonitord and wedged the injection; that is a separate
+target-switch path and should not be used as the first H17 test. After the
+wedged injection the ANE reported transient `no ANE resources (underlying=0x5)`
+and `Documents/bulk_session.open` required a reboot before the next attempt.
+For a clean test, reboot, open Cyanide once, and use a SpringBoard-side tweak
+such as QuickLoader; do not retry repeated runs without rebooting.
