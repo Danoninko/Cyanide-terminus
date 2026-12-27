@@ -7,6 +7,7 @@ The Terminus backend in Cyanide is gated by exact machine/build rows in
 | --- | --- | --- | --- |
 | iPhone 11 / 11 Pro / SE (2nd gen) | 27.2.1 | `24B156` | iPhone 11 Pro: Terminus KRW, kernel-header read, bulk session, and fast SpringBoard lookup validated. RemoteCall init is being ported to the Terminus H12 max/exact carriers; the latest build is awaiting a clean on-device run. `iPhone12,1` / `iPhone12,8` use the same A13 offsets and have allproc anchors, but have not been run in Cyanide. |
 | iPhone 17 Pro Max (`iPhone18,2`) | 27.0.1 | `24A446` | Candidate, not yet runtime-validated in Cyanide |
+| iPhone 16 Pro (`iPhone17,1`) | 27.0.1 | `24A446` | Terminus KRW proof passed on-device with the bounded KASLR hold. Cyanide's H17 Duo RemoteCall row is ported from the validated `iPhone17,5` layout; the Cyanide tweak layer is not yet hardware-validated on this phone. |
 
 ## Build
 
@@ -110,3 +111,21 @@ on-device read/write/proof and cleanup pass.
   available, so individual tweaks need validation separately.
 - The other Terminus profiles (`iPad16,1`, `iPhone19,2`, `iPhone19,4`) are not
   admitted by Cyanide until their Cyanide offsets are ported.
+
+## iPhone 16 Pro (27.0.1, `24A446`)
+
+The AppleH16ANEInterface kext in this build reports the H17 carrier
+geometry (`hwx_subtype=9`). The device's exact kernelcache hashes to
+`fa07057bf34f33af1ec26681ad0c87c13e5aaa548a300740eddb0e92876e5f95`.
+The Terminus primitive was runtime-validated with `read_s9_template.hwx`,
+the two-pair `zero_s9_h18.hwx`, and `TransientZeroWrite`. On an 8 GiB phone
+the upstream KASLR squeeze is jetsam-killed before KRW setup, so the bounded
+2 GiB hold from Terminus PR #34 is included here.
+
+The Cyanide H17 RemoteCall row uses the 39-bit `0xfffffff...` address window.
+Its `allproc` slot (`0xfffffff00b790280`) was recovered from the exact
+kernelcache by the XPF `shutdownwait` xref walk; the PID hash descriptor is
+`0xfffffff00b834308`. The remaining proc/task/thread offsets follow the
+runtime-validated `iPhone17,5 / 24A446` H17 record (PR13). The Cyanide
+RemoteCall/tweak route still needs an on-device proof on `iPhone17,1` before
+it should be marked validated; use the in-app test and log the result.

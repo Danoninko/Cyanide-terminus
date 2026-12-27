@@ -18,6 +18,10 @@
     "iphone18,2-24A446": {
       "allproc": "0xfffffe000b79c840",
       "source": "XPF on the exact iPhone18,2 27.0.1 24A446 kernelcache"
+    },
+    "iphone17,1-24A446": {
+      "allproc": "0xfffffff00b790280",
+      "source": "shutdownwait xref walk (XPF kernelSymbol.allproc algorithm) on the exact iPhone17,1 27.0.1 24A446 kernelcache, sha256 fa07057bf34f33af1ec26681ad0c87c13e5aaa548a300740eddb0e92876e5f95"
     }
   }
 }
