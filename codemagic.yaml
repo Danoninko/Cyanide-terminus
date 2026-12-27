@@ -1,0 +1,20 @@
+workflows:
+  cyanide-iphone17-1:
+    name: Cyanide iPhone17,1
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: 26.6
+
+    scripts:
+      - name: Show Xcode version
+        script: xcodebuild -version
+
+      - name: Build unsigned Cyanide IPA
+        script: |
+          set -euo pipefail
+          cd "$CM_BUILD_DIR"
+          CONFIG=Debug ARCHS=arm64e bash ./scripts/build.sh
+
+    artifacts:
+      - build/Cyanide-*.ipa
