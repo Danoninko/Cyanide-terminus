@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "kernel-rw-validated; cyanide-tweak-layer-unverified",
+  "status": "runtime-validated",
   "machine": "iPhone17,1",
   "build": "24A446",
   "os_version": "27.0.1",
@@ -68,6 +68,14 @@
     },
     "source": "PR13's runtime-validated iPhone17,5 / 24A446 H17 layout, with addresses derived from the exact iPhone17,1 kernelcache"
   },
+  "notes": "Runtime-validated on a physical device with the bounded KASLR disclosure hold from pull request #34. Cyanide's H17 Duo RemoteCall opened SpringBoard (pid 37) and applied QuickLoader on-device; Powercuff via thermalmonitord wedged and is not validated.",
   "runtime_validated": true,
+  "runtime_validation": {
+    "date": "2026-12-27",
+    "cyanide_binary": "5CF846F9-98CC-376B-A483-3A532B50FEAE",
+    "remotecall": "RC DUO GENERAL_READY pid=37; [SESSION] Duo SpringBoard session opened at 03:53:38",
+    "tweaks": "QuickLoader applied; DONE at 03:53:59; second session opened at 11:47:08 after reboot",
+    "known_issue": "Powercuff via thermalmonitord wedged the injection; subsequent ANE init saw transient no ANE resources. Reboot required. SpringBoard-side RemoteCall is the validated path."
+  },
   "templates_validated": true
 }
