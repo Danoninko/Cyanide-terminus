@@ -462,15 +462,15 @@ KRWDuoRemoteCallOffsetsForCurrentTarget(void)
              * iPhone17,1 / 24A446 (A18 Pro, H17), 39-bit 0xfffffff... VA.
              * The allproc slot was resolved with the same shutdownwait xref
              * walk XPF uses (literal ADD x23 + following mov x3,x23 + LDR).
-             * The PID hash descriptor is the matching 24A446 data slot,
-             * shifted by the same -0xc000 image delta from the validated
-             * iPhone17,5 / 24A446 H17 record. The remaining layout follows
-             * that H17 RemoteCall record: task_threads/t_tro/ctid/ast are
-             * +0x10 after the A13 layout, while machine.cpu_data/ROP/JOP use
-             * the inherited H18 offsets.
+             * Leave the PID hash descriptor zero so RCResolveProcByPID uses
+             * the allproc walk directly. That avoids relying on a hash slot
+             * inferred from another device. The remaining layout follows the
+             * validated iPhone17,5 / 24A446 H17 RemoteCall record:
+             * task_threads/t_tro/ctid/ast are +0x10 after the A13 layout,
+             * while machine.cpu_data/ROP/JOP use the inherited H18 offsets.
              */
             offsets.allproc = UINT64_C(0xfffffff00b790280);
-            offsets.pid_hash_descriptor = UINT64_C(0xfffffff00b834308);
+            offsets.pid_hash_descriptor = 0;
             offsets.platform_task_policy = 0;
             offsets.proc_ro = 0x18;
             offsets.proc_pid = 0x60;

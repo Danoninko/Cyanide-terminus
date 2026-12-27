@@ -124,8 +124,9 @@ the upstream KASLR squeeze is jetsam-killed before KRW setup, so the bounded
 
 The Cyanide H17 RemoteCall row uses the 39-bit `0xfffffff...` address window.
 Its `allproc` slot (`0xfffffff00b790280`) was recovered from the exact
-kernelcache by the XPF `shutdownwait` xref walk; the PID hash descriptor is
-`0xfffffff00b834308`. The remaining proc/task/thread offsets follow the
+kernelcache by the XPF `shutdownwait` xref walk. The PID hash descriptor is
+left zero so process lookup uses that allproc walk instead of an inferred
+hash slot. The remaining proc/task/thread offsets follow the
 runtime-validated `iPhone17,5 / 24A446` H17 record (PR13). The Cyanide
 RemoteCall/tweak route still needs an on-device proof on `iPhone17,1` before
 it should be marked validated; use the in-app test and log the result.
